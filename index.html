@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小六壬占卜｜六宮定版・老K規則</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入思源宋體與思源黑體（離線時自動降級為系統優雅宋體／黑體） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F5EE',
+            paperDark: '#EFE9DC',
+            jade: '#1F5A54',
+            jadeLight: '#2B726B',
+            jadeSoft: '#E6F0EE',
+            cinnabar: '#B84A39',
+            cinnabarSoft: '#F9EAE7',
+            gold: '#B68D40',
+            goldSoft: '#F6EFE0',
+            ink: '#2C2A29',
+            inkMuted: '#635F5B'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Songti TC"', '"PMingLiU"', 'serif'],
+            sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F8F5EE;
+      color: #2C2A29;
+      background-image: radial-gradient(rgba(182, 141, 64, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .book-card {
+      background-color: #FFFDF9;
+      border: 1px solid #E5DEC9;
+      box-shadow: 0 4px 20px -4px rgba(31, 90, 84, 0.06);
+    }
+    .seal-badge {
+      border: 1.5px solid #B84A39;
+      color: #B84A39;
+      font-family: "Noto Serif TC", serif;
+    }
+    /* 隱藏數字輸入框預設上下箭頭 */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    /* 自訂捲軸 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F5EE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D5CBB8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 bg-paper/95 backdrop-blur border-b border-[#E2DAC7]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-jade text-paper flex items-center justify-center font-serif font-bold text-xl shadow-sm shrink-0">
+          壬
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif font-bold text-lg sm:text-xl text-jade tracking-wide">小六壬占卜</h1>
+            <span class="text-xs px-2 py-0.5 rounded-full bg-goldSoft text-gold font-medium border border-gold/30">六宮定版</span>
+          </div>
+          <p class="text-xs text-inkMuted">老K人相與占卜實驗室規則・純離線規則引擎</p>
+        </div>
+      </div>
+
+      <!-- 三大分頁切換 -->
+      <nav class="flex bg-paperDark/80 p-1 rounded-xl border border-[#E2DAC7] w-full sm:w-auto">
+        <button id="tab-btn-divine" onclick="switchTab('divine')" class="tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all bg-jade text-white shadow-sm">
+          線上起課
+        </button>
+        <button id="tab-btn-journal" onclick="switchTab('journal')" class="tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-inkMuted hover:text-jade flex items-center justify-center gap-1.5">
+          覆盤紀錄本
+          <span id="journal-count-badge" class="text-xs px-1.5 py-0.5 rounded-full bg-paper text-jade font-semibold">0</span>
+        </button>
+        <button id="tab-btn-guide" onclick="switchTab('guide')" class="tab-btn flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-sm font-medium transition-all text-inkMuted hover:text-jade">
+          查表與講義
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 分頁一：線上起課占卜 ==================== -->
+    <section id="tab-divine" class="space-y-6">
+
+      <!-- 問題設定與起課卡片 -->
+      <div class="book-card rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="flex items-center justify-between border-b border-[#ECE5D5] pb-3">
+          <h2 class="font-serif font-bold text-lg text-jade flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-jade rounded-full inline-block"></span>
+            起課設定
+          </h2>
+          <span class="text-xs text-inkMuted">先定問題與讀法，再抽數起卦</span>
+        </div>
+
+        <!-- 1. 問題輸入 -->
+        <div class="space-y-2">
+          <label for="question-input" class="block text-sm font-semibold text-ink">
+            你想占卜的問題
+          </label>
+          <input
+            id="question-input"
+            type="text"
+            placeholder="例如：三個月內會找到待遇更好的工作嗎？（建議問近期三個月內的具體問題）"
+            class="w-full px-4 py-3 rounded-xl bg-paper/60 border border-[#D8CEBA] focus:border-jade focus:ring-2 focus:ring-jade/15 outline-none text-ink placeholder:text-inkMuted/60 transition"
+          />
+        </div>
+
+        <!-- 2. 問題類別（依問題翻譯類象） -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-ink">
+            問題類別 <span class="text-xs font-normal text-inkMuted">（用於自動對應專屬類象）</span>
+          </label>
+          <div id="category-group" class="flex flex-wrap gap-2">
+            <!-- JS 動態生成類別按鈕 -->
+          </div>
+        </div>
+
+        <!-- 3. 讀法與起課規則（雙欄） -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-1">
+          <!-- 讀法選擇 -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-ink">
+              三宮讀法 <span class="text-xs font-normal text-cinnabar">（事前選定，起卦後鎖定不換）</span>
+            </label>
+            <div class="grid grid-cols-1 gap-2" id="reading-mode-group">
+              <label class="reading-option flex items-start gap-2.5 p-3 rounded-xl border border-jade bg-jadeSoft/60 cursor-pointer transition">
+                <input type="radio" name="readingMode" value="timeline" checked class="mt-1 accent-jade">
+                <div>
+                  <div class="text-sm font-semibold text-jade">1. 時間線（預設）</div>
+                  <div class="text-xs text-inkMuted">左＝前期背景、中＝中期過程、右＝最終結果</div>
+                </div>
+              </label>
+              <label class="reading-option flex items-start gap-2.5 p-3 rounded-xl border border-[#E2DAC7] bg-paper/40 hover:border-jade/50 cursor-pointer transition">
+                <input type="radio" name="readingMode" value="left" class="mt-1 accent-jade">
+                <div>
+                  <div class="text-sm font-semibold text-ink">2. 左宮定題</div>
+                  <div class="text-xs text-inkMuted">左＝核心主題，中與右＝修飾補充（問這件事在講什麼）</div>
+                </div>
+              </label>
+              <label class="reading-option flex items-start gap-2.5 p-3 rounded-xl border border-[#E2DAC7] bg-paper/40 hover:border-jade/50 cursor-pointer transition">
+                <input type="radio" name="readingMode" value="middle" class="mt-1 accent-jade">
+                <div>
+                  <div class="text-sm font-semibold text-ink">3. 中宮定題</div>
+                  <div class="text-xs text-inkMuted">中＝卡關核心，左＝怎麼來的，右＝怎麼收尾</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 起課規則選擇 -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-ink">
+              起課方式
+            </label>
+            <div class="grid grid-cols-1 gap-2" id="calc-mode-group">
+              <label class="calc-option flex items-start gap-2.5 p-3 rounded-xl border border-jade bg-jadeSoft/60 cursor-pointer transition">
+                <input type="radio" name="calcMode" value="independent" checked class="mt-1 accent-jade">
+                <div>
+                  <div class="text-sm font-semibold text-jade">獨立餘數法（常用預設）</div>
+                  <div class="text-xs text-inkMuted">三數各自除以 6 取餘數直接對應六宮（不累加）</div>
+                </div>
+              </label>
+              <label class="calc-option flex items-start gap-2.5 p-3 rounded-xl border border-[#E2DAC7] bg-paper/40 hover:border-jade/50 cursor-pointer transition">
+                <input type="radio" name="calcMode" value="traditional" class="mt-1 accent-jade">
+                <div>
+                  <div class="text-sm font-semibold text-ink">傳統累加起點算一法（講義原版）</div>
+                  <div class="text-xs text-inkMuted">第一數從大安算1，第二、三數從前一宮算1順數</div>
+                </div>
+              </label>
+              <label class="calc-option flex items-start gap-2.5 p-3 rounded-xl border border-[#E2DAC7] bg-paper/40 hover:border-jade/50 cursor-pointer transition">
+                <input type="radio" name="calcMode" value="time" class="mt-1 accent-jade">
+                <div>
+                  <div class="text-sm font-semibold text-ink">擇時模式（農曆月日時）</div>
+                  <div class="text-xs text-inkMuted">依農曆月日時傳統累加；末宮逢赤口／空亡建議換時辰</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. 數字輸入區（報數模式） -->
+        <div id="number-input-panel" class="bg-paper/80 rounded-2xl p-4 sm:p-5 border border-[#E5DEC9] space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-ink">輸入三個數字（1～60，可手動填外部抽數／翻書頁數／車牌）</span>
+            <button type="button" onclick="clearInputs()" class="text-xs text-inkMuted hover:text-cinnabar self-start sm:self-auto underline underline-offset-2">
+              清空數字
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 sm:gap-4">
+            <div class="space-y-1">
+              <label for="num1" class="block text-xs text-inkMuted text-center">第一數（左宮）</label>
+              <input id="num1" type="number" min="1" max="999" placeholder="1-60"
+                class="w-full py-3 px-2 text-center text-xl font-serif font-bold text-jade bg-white rounded-xl border border-[#D8CEBA] focus:border-jade focus:ring-2 focus:ring-jade/15 outline-none" />
+            </div>
+            <div class="space-y-1">
+              <label for="num2" class="block text-xs text-inkMuted text-center">第二數（中宮）</label>
+              <input id="num2" type="number" min="1" max="999" placeholder="1-60"
+                class="w-full py-3 px-2 text-center text-xl font-serif font-bold text-jade bg-white rounded-xl border border-[#D8CEBA] focus:border-jade focus:ring-2 focus:ring-jade/15 outline-none" />
+            </div>
+            <div class="space-y-1">
+              <label for="num3" class="block text-xs text-inkMuted text-center">第三數（右宮）</label>
+              <input id="num3" type="number" min="1" max="999" placeholder="1-60"
+                class="w-full py-3 px-2 text-center text-xl font-serif font-bold text-jade bg-white rounded-xl border border-[#D8CEBA] focus:border-jade focus:ring-2 focus:ring-jade/15 outline-none" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <button type="button" onclick="drawRandomAndCast()"
+              class="flex-1 py-3.5 px-5 rounded-xl bg-jade hover:bg-jadeLight text-white font-semibold shadow-sm transition active:scale-[0.99] flex items-center justify-center gap-2">
+              <span>🎲</span>
+              <span>隨機抽 3 個數字並起課</span>
+            </button>
+            <button type="button" onclick="castFromInputs()"
+              class="sm:w-48 py-3.5 px-5 rounded-xl bg-white hover:bg-goldSoft text-jade border border-jade/40 font-semibold transition active:scale-[0.99]">
+              開始排盤解卦
+            </button>
+          </div>
+        </div>
+
+        <!-- 4B. 擇時模式輸入區（預設隱藏） -->
+        <div id="time-input-panel" class="hidden bg-paper/80 rounded-2xl p-4 sm:p-5 border border-[#E5DEC9] space-y-4">
+          <div class="text-sm font-semibold text-ink">選擇農曆月、日與時辰（依傳統累加起點算一）</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="lunar-month" class="block text-xs text-inkMuted mb-1">農曆月</label>
+              <select id="lunar-month" class="w-full py-2.5 px-3 rounded-xl bg-white border border-[#D8CEBA] text-ink font-medium outline-none focus:border-jade"></select>
+            </div>
+            <div>
+              <label for="lunar-day" class="block text-xs text-inkMuted mb-1">農曆日</label>
+              <select id="lunar-day" class="w-full py-2.5 px-3 rounded-xl bg-white border border-[#D8CEBA] text-ink font-medium outline-none focus:border-jade"></select>
+            </div>
+            <div>
+              <label for="lunar-hour" class="block text-xs text-inkMuted mb-1">時辰</label>
+              <select id="lunar-hour" class="w-full py-2.5 px-3 rounded-xl bg-white border border-[#D8CEBA] text-ink font-medium outline-none focus:border-jade"></select>
+            </div>
+          </div>
+          <button type="button" onclick="castFromTime()"
+            class="w-full py-3.5 px-5 rounded-xl bg-jade hover:bg-jadeLight text-white font-semibold shadow-sm transition active:scale-[0.99]">
+            依農曆月日時起課擇時
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== 排盤結果區（起課後顯示） ==================== -->
+      <div id="result-section" class="hidden space-y-6">
+
+        <!-- 擇時警示條（僅擇時模式且末宮為赤口或空亡時顯示） -->
+        <div id="time-warning-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-cinnabarSoft border-2 border-cinnabar/60 flex items-start gap-3 shadow-sm">
+          <div class="text-2xl leading-none mt-0.5">⚠️</div>
+          <div>
+            <div class="font-serif font-bold text-cinnabar text-base">擇時提醒：此時辰逢赤口／空亡</div>
+            <p class="text-sm text-ink mt-1">依老K講義擇時用法，最後一宮落「赤口」或「空亡」，建議先緩一緩，<strong>撐到下一個時辰再去做事</strong>。</p>
+          </div>
+        </div>
+
+        <!-- 一句話結論卡片 -->
+        <div class="book-card rounded-2xl p-5 sm:p-7 border-l-4 border-l-jade relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="seal-badge text-xs font-bold px-2 py-0.5 rounded">主斷結論</span>
+              <span id="result-meta-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-paperDark text-inkMuted font-medium"></span>
+            </div>
+            <span class="text-xs text-gold font-medium">🔒 已鎖定本次讀法（選了不改）</span>
+          </div>
+          <p id="conclusion-text" class="font-serif text-lg sm:text-xl font-bold text-ink leading-relaxed"></p>
+          <p id="conclusion-subnote" class="text-sm text-inkMuted mt-2.5 leading-relaxed"></p>
+        </div>
+
+        <!-- 三宮牌卡 + 左手掌上六宮 SVG -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- 三宮牌卡區 -->
+          <div class="lg:col-span-8 book-card rounded-2xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif font-bold text-base text-jade">三宮牌面（整體合看）</h3>
+              <span id="pattern-tag" class="text-xs px-2.5 py-1 rounded-full bg-goldSoft text-gold font-semibold"></span>
+            </div>
+            <div id="three-cards-container" class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              <!-- JS 動態填入三張宮位牌卡 -->
+            </div>
+          </div>
+
+          <!-- 左手掌上六宮動態高亮圖 -->
+          <div class="lg:col-span-4 book-card rounded-2xl p-5 flex flex-col items-center justify-center">
+            <div class="w-full flex items-center justify-between mb-2">
+              <h3 class="font-serif font-bold text-base text-jade">掌上六宮落點</h3>
+              <span class="text-xs text-inkMuted">左手・起點算1</span>
+            </div>
+            <div id="hand-svg-container" class="w-full max-w-[230px] mx-auto">
+              <!-- SVG 由 JS 渲染與高亮 -->
+            </div>
+            <p class="text-xs text-inkMuted text-center mt-2">
+              順序：大安 → 留連 → 速喜 → 赤口 → 小吉 → 空亡
+            </p>
+          </div>
+        </div>
+
+        <!-- 標準表格解讀 -->
+        <div class="book-card rounded-2xl p-5 sm:p-6 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-serif font-bold text-base text-jade flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-gold rounded-full inline-block"></span>
+              三宮詳細解讀表
+            </h3>
+            <span id="table-category-label" class="text-xs px-2.5 py-1 rounded-full bg-jadeSoft text-jade font-medium"></span>
+          </div>
+          <div class="overflow-x-auto -mx-2 px-2">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-jade text-paper text-xs sm:text-sm">
+                  <th class="py-3 px-3 rounded-tl-xl font-semibold w-28">階段</th>
+                  <th class="py-3 px-2 font-semibold text-center w-16">數字</th>
+                  <th class="py-3 px-2 font-semibold text-center w-24">餘數／起算</th>
+                  <th class="py-3 px-3 font-semibold w-28">宮位（六獸）</th>
+                  <th class="py-3 px-3 rounded-tr-xl font-semibold">核心含義與實戰解讀</th>
+                </tr>
+              </thead>
+              <tbody id="detail-table-body" class="divide-y divide-[#ECE5D5] text-sm">
+                <!-- JS 動態生成 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 一行覆盤紀錄區 -->
+        <div class="book-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-serif font-bold text-base text-jade">覆盤紀錄（一行格式）</h3>
+            <span class="text-xs text-inkMuted">先記下當下斷語，事後對照驗證不改口</span>
+          </div>
+
+          <div id="one-line-record" class="p-3.5 rounded-xl bg-paperDark/70 border border-[#DFD6C3] font-mono text-xs sm:text-sm text-ink break-all leading-relaxed select-all"></div>
+
+          <div class="space-y-2">
+            <label for="user-note-input" class="block text-xs font-medium text-inkMuted">
+              補充你當下的直覺斷語（選填，存入紀錄本時會一併保存）
+            </label>
+            <input id="user-note-input" type="text" placeholder="例如：我覺得對方會先拖兩週，最後靠朋友牽線談成..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-paper/50 border border-[#D8CEBA] focus:border-jade outline-none text-sm" />
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="copyOneLine()"
+              class="px-4 py-2.5 rounded-xl bg-white hover:bg-paperDark text-ink border border-[#D8CEBA] text-sm font-medium transition flex items-center gap-1.5">
+              <span>📋</span> 複製這一行
+            </button>
+            <button type="button" onclick="saveCurrentToJournal()"
+              class="px-5 py-2.5 rounded-xl bg-jade hover:bg-jadeLight text-white text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <span>🔖</span> 存入覆盤紀錄本
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二：覆盤紀錄本 ==================== -->
+    <section id="tab-journal" class="hidden space-y-6">
+      <!-- 統計與匯出列 -->
+      <div class="book-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-6">
+          <div>
+            <div class="text-xs text-inkMuted">總紀錄筆數</div>
+            <div id="stat-total" class="font-serif text-2xl font-bold text-jade">0</div>
+          </div>
+          <div class="h-8 w-px bg-[#E2DAC7]"></div>
+          <div>
+            <div class="text-xs text-inkMuted">已驗證（中／沒中）</div>
+            <div id="stat-verified" class="font-serif text-2xl font-bold text-ink">0</div>
+          </div>
+          <div class="h-8 w-px bg-[#E2DAC7]"></div>
+          <div>
+            <div class="text-xs text-inkMuted">驗證命中率</div>
+            <div id="stat-accuracy" class="font-serif text-2xl font-bold text-cinnabar">—</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="copyAllJournalLines()"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-paperDark border border-[#D8CEBA] text-xs sm:text-sm font-medium text-ink transition">
+            📋 複製全部一行紀錄
+          </button>
+          <button type="button" onclick="exportJournal('txt')"
+            class="px-3.5 py-2 rounded-xl bg-jadeSoft hover:bg-jade hover:text-white text-jade text-xs sm:text-sm font-medium transition">
+            匯出 TXT
+          </button>
+          <button type="button" onclick="exportJournal('csv')"
+            class="px-3.5 py-2 rounded-xl bg-goldSoft hover:bg-gold hover:text-white text-gold text-xs sm:text-sm font-medium transition">
+            匯出 CSV
+          </button>
+        </div>
+      </div>
+
+      <!-- 紀錄列表 -->
+      <div id="journal-list" class="space-y-4">
+        <!-- JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 分頁三：六宮查表與講義 ==================== -->
+    <section id="tab-guide" class="hidden space-y-6">
+
+      <!-- 六宮定版表 -->
+      <div class="book-card rounded-2xl p-5 sm:p-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#ECE5D5] pb-3">
+          <div>
+            <h2 class="font-serif font-bold text-lg text-jade">六宮定版查表</h2>
+            <p class="text-xs text-inkMuted mt-0.5">口訣：「大流速、赤小空」｜起點算 1，順時針循環</p>
+          </div>
+          <span class="seal-badge text-xs font-bold px-2.5 py-1 rounded">宮定性・獸定象</span>
+        </div>
+
+        <div class="overflow-x-auto -mx-2 px-2">
+          <table class="w-full text-left border-collapse min-w-[660px] text-sm">
+            <thead>
+              <tr class="bg-jade text-paper">
+                <th class="py-2.5 px-3 rounded-tl-xl">餘數</th>
+                <th class="py-2.5 px-3">宮位</th>
+                <th class="py-2.5 px-2">吉凶</th>
+                <th class="py-2.5 px-2">五行／方位</th>
+                <th class="py-2.5 px-2">六獸（畫面）</th>
+                <th class="py-2.5 px-2">謀事數字</th>
+                <th class="py-2.5 px-3">核心意思</th>
+                <th class="py-2.5 px-3 rounded-tr-xl">實戰提醒</th>
+              </tr>
+            </thead>
+            <tbody id="guide-table-body" class="divide-y divide-[#ECE5D5]">
+              <!-- JS 動態生成 -->
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-inkMuted">
+          ※ 註：小吉的「西南（坤方）」是歌訣中失物方向，不是宮位本身方位；空亡占失物代表「東西還在家裡、沒有掉」。謀事數字出自《玉匣記》原版，依 Common sense 判斷天／週／月。
+        </p>
+      </div>
+
+      <!-- 老K心法與三種讀法 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="book-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <h3 class="font-serif font-bold text-base text-jade border-b border-[#ECE5D5] pb-2">占卜基本四認知</h3>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-ink leading-relaxed">
+            <li><strong>結構與排盤</strong>：先熟悉六宮順序與掌上定位，起點算 1。</li>
+            <li><strong>符號對應</strong>：把宮位與六獸符號轉譯到你問的具體事情上。</li>
+            <li><strong>Common sense</strong>：解卦與應期單位要貼合現實常識（快遞看天、皮膚看週、留連拖月）。</li>
+            <li><strong>不要機械化</strong>：盡量隨機、有變化（如隨機 1–60 三數、翻書、車牌），準確度才會高。</li>
+          </ol>
+        </div>
+
+        <div class="book-card rounded-2xl p-5 sm:p-6 space-y-3">
+          <h3 class="font-serif font-bold text-base text-jade border-b border-[#ECE5D5] pb-2">老K新想法：把三宮當三張牌讀</h3>
+          <div class="space-y-2 text-sm text-ink">
+            <div class="p-2.5 rounded-xl bg-paper/80 border border-[#E5DEC9]">
+              <strong class="text-jade">1. 時間線：</strong>左邊開始、中間過程、右邊結果。問事情怎麼發展，用這個。
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper/80 border border-[#E5DEC9]">
+              <strong class="text-jade">2. 左宮定題：</strong>左邊是主題，後面兩宮修飾它。問這件事到底在講什麼，用這個。
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper/80 border border-[#E5DEC9]">
+              <strong class="text-jade">3. 中宮定題：</strong>中間是核心，左邊看怎麼來的，右邊看怎麼收尾。問卡在哪裡，用這個。
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 現場經典範例 -->
+      <div class="book-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <h3 class="font-serif font-bold text-base text-jade border-b border-[#ECE5D5] pb-2">講義現場經典範例（吉凶整體看，不只看最後一宮）</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+          <div class="p-3.5 rounded-xl bg-paper/70 border border-[#E5DEC9]">
+            <div class="font-semibold text-jade mb-1">問健康：小吉 → 留連 → 留連</div>
+            <p class="text-inkMuted text-xs leading-relaxed">本來好好的，連續兩個留連，代表狀況拖了好一陣子，短期內要好轉比較難。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-paper/70 border border-[#E5DEC9]">
+            <div class="font-semibold text-jade mb-1">問財運：速喜 → 空亡 → 大安</div>
+            <p class="text-inkMuted text-xs leading-relaxed">拿到一筆比較大的錢，中間會用掉一部分，但最後剩下的還是穩穩屬於你的。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-paper/70 border border-[#E5DEC9]">
+            <div class="font-semibold text-jade mb-1">問出門：空亡 → 速喜 → 速喜</div>
+            <p class="text-inkMuted text-xs leading-relaxed">想認識的人可以認識到，一開始摸不著頭緒，之後連見速喜，很快就能掌握。</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-paper/70 border border-[#E5DEC9]">
+            <div class="font-semibold text-jade mb-1">問減肥：小吉 → 速喜 → 空亡</div>
+            <p class="text-inkMuted text-xs leading-relaxed">只看空亡像功虧一簣；整體看其實過程很有成效、減了不少，只是最後稍微回來一點。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 小六壬的極限與不混用原則 -->
+      <div class="book-card rounded-2xl p-5 sm:p-6 space-y-3 bg-cinnabarSoft/30 border-cinnabar/25">
+        <h3 class="font-serif font-bold text-base text-cinnabar">小六壬的極限與「不要混用」原則</h3>
+        <ul class="list-disc list-inside space-y-1.5 text-sm text-ink leading-relaxed">
+          <li><strong>不混用九宮與六爻</strong>：不要把九宮版（病符、桃花、天德）或六爻的月日旺衰、旬空、騰蛇搬進來，硬加只會越算越糊。</li>
+          <li><strong>五行不硬加</strong>：一般人事不用五行生剋，問健康、失物方位時才看五行。</li>
+          <li><strong>工具定位</strong>：小六壬只有六句話，適合初步看好壞與大概狀態；看不出具體病名、生男生女、結幾次婚。需要精準日期或複雜人事，改用六爻、大六壬或塔羅。</li>
+        </ul>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-[#E2DAC7] py-4 text-center text-xs text-inkMuted bg-paper/60">
+    小六壬六宮定版・純前端離線運作（資料僅儲存在本機瀏覽器 localStorage）
+  </footer>
+
+  <!-- Toast 提示框（取代 alert） -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-ink text-paper text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+  </div>
+
+  <!-- 自訂確認視窗 Modal（取代 confirm） -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/40 backdrop-blur-xs px-4">
+    <div class="book-card rounded-2xl p-6 max-w-sm w-full space-y-4 shadow-xl">
+      <h4 class="font-serif font-bold text-lg text-ink">確認刪除紀錄？</h4>
+      <p class="text-sm text-inkMuted">刪除後將無法復原這筆覆盤紀錄。</p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-paperDark text-ink text-sm font-medium hover:bg-[#E2DAC7] transition">取消</button>
+        <button type="button" id="confirm-delete-btn" class="px-4 py-2 rounded-xl bg-cinnabar text-white text-sm font-semibold hover:opacity-90 transition">確認刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 1. 六宮定版核心資料庫 ====================
+    // 索引 0..5 對應：大安(餘1)、留連(餘2)、速喜(餘3)、赤口(餘4)、小吉(餘5)、空亡(餘0/整除)
+    const PALACES = [
+      {
+        index: 0,
+        remLabel: '餘 1',
+        name: '大安',
+        element: '木',
+        direction: '東',
+        beast: '青龍',
+        beastScene: '有人幫',
+        numbers: '1、5、7',
+        core: '穩定、不動、平安',
+        tip: '宜守，事緩則圓',
+        luck: '大吉',
+        luckLevel: 2, // 2:大吉, 1:吉, -1:小凶/拖, -2:凶
+        badgeClass: 'bg-jadeSoft text-jade border-jade/30',
+        categories: {
+          general: '局面平穩、沒有大起大落，身邊有貴人或照應，適合穩紮穩打、不必急於求成。',
+          work: '工作環境或合作關係趨於穩定，也有機會遇到賞識你的主管或貴人幫忙；若問遠端／在宅，大安「不動」正貼合不用奔波。',
+          love: '關係安穩踏實、相處舒服，身邊也可能有人幫忙牽線或助攻；節奏偏慢熱，宜守不宜急催。',
+          finance: '財務守得住、合作基礎穩固，屬於細水長流型，適合保守布局、穩健累積。',
+          health: '身體狀態相對平穩，若問減肥則代表能找到適合自己的長期節奏並守住戰果、不易復胖。',
+          lost: '東西還在安全的位置、沒有遺失遠去，可優先往「東方」或木質家具、高處、平穩放置處尋找。',
+          travel: '行程平安順遂、少變動，照原定計畫穩穩出發即可，途中容易遇見熱心幫忙的人。'
+        }
+      },
+      {
+        index: 1,
+        remLabel: '餘 2',
+        name: '留連',
+        element: '水',
+        direction: '北',
+        beast: '玄武',
+        beastScene: '有沒講清楚的事',
+        numbers: '2、8、10',
+        core: '拖延、糾纏、消息未明',
+        tip: '別急著催，先等',
+        luck: '小凶／拖',
+        luckLevel: -1,
+        badgeClass: 'bg-goldSoft text-gold border-gold/40',
+        categories: {
+          general: '進度偏慢、容易卡在觀望或反覆拉鋸，且暗藏「沒講清楚的細節」，此刻越催越容易亂。',
+          work: '履歷、回覆或專案流程容易延宕，對方條件或權責可能有模糊地帶，先沈住氣把規則問清楚。',
+          love: '容易停在曖昧觀望、進度緩慢，雙方之間可能有還沒攤開講清楚的期待或心結，別急著逼表態。',
+          finance: '款項、報價或合約推進緩慢，條款與分潤細節容易模糊，務必白紙黑字確認、先等對方回應。',
+          health: '恢復速度較慢、容易反覆拖磨，或對身體真正卡關的原因還沒查清楚，需要耐心調養。',
+          lost: '東西一時半刻找不太到、被其他物品遮掩或卡在角落，可往「北方」、近水處或陰暗抽屜夾縫細找。',
+          travel: '行程容易延誤、塞車或改期，出發前確認好班次與集合細節，預留緩衝時間。'
+        }
+      },
+      {
+        index: 2,
+        remLabel: '餘 3',
+        name: '速喜',
+        element: '火',
+        direction: '南',
+        beast: '朱雀',
+        beastScene: '消息來得快',
+        numbers: '3、6、9',
+        core: '快、喜訊、馬上有結果',
+        tip: '趁熱打鐵',
+        luck: '中吉／快',
+        luckLevel: 2,
+        badgeClass: 'bg-cinnabarSoft text-cinnabar border-cinnabar/30',
+        categories: {
+          general: '好消息來得很快、轉機明顯，適合趁熱打鐵，看到機會就果斷推進。',
+          work: '面試通知、錄取快訊或專案回饋來得迅速，對方反應積極，務必把握節奏馬上跟進。',
+          love: '互動熱絡、容易有驚喜邀約或突然拉近距離的契機，趁氣氛好時主動回應效果佳。',
+          finance: '進帳、成交或合作拍板速度快，容易有即時正向回饋，適合把握當下熱度促成。',
+          health: '見效快、恢復有感；若問減肥，初期排水腫或掉秤會很快看到成果，適合趁勢建立習慣。',
+          lost: '很快就會有消息或自己突然想起來在哪裡，可往「南方」、光線明亮處、電器或發熱物附近找。',
+          travel: '出發順利、節奏明快，甚至會有意料之外的愉快巧遇或好消息。'
+        }
+      },
+      {
+        index: 3,
+        remLabel: '餘 4',
+        name: '赤口',
+        element: '金',
+        direction: '西',
+        beast: '白虎',
+        beastScene: '硬碰硬',
+        numbers: '4、7、10',
+        core: '口舌、衝突、官非、溝通不良',
+        tip: '話別說太滿，條款看清楚',
+        luck: '凶',
+        luckLevel: -2,
+        badgeClass: 'bg-cinnabarSoft text-cinnabar border-cinnabar/50',
+        categories: {
+          general: '容易出現意見不合、言語摩擦或硬碰硬的局面，溝通時收斂鋒芒、把規則看清楚。',
+          work: '易有職場口舌、權責扯皮，或面試／合作條款談不攏；切忌硬槓，承諾別說太滿，合約逐條確認。',
+          love: '容易因小事起爭執、說話太直傷和氣，這階段少硬碰硬，先冷靜降溫再溝通。',
+          finance: '容易因報價、分潤或合約條款產生口舌爭議，務必防範違約或金錢糾紛，條款看仔細再簽。',
+          health: '留意口腔、牙齒、喉嚨發炎或外傷；若問減肥，代表容易「管不住嘴破戒」或用太激烈的方法跟身體硬碰硬。',
+          lost: '找尋過程較急躁，東西可能落在「西方」、金屬物品旁，或與他人拿錯／溝通誤會有關。',
+          travel: '特別注意交通安全，防範擦撞、罰單或與人發生行車口角，出門多一分耐心。'
+        }
+      },
+      {
+        index: 4,
+        remLabel: '餘 5',
+        name: '小吉',
+        element: '木',
+        direction: '失物在坤方（西南）',
+        beast: '六合',
+        beastScene: '靠人緩頰',
+        numbers: '1、5、7',
+        core: '和合、小順、有人幫忙',
+        tip: '適合找人商量、談合作',
+        luck: '吉',
+        luckLevel: 1,
+        badgeClass: 'bg-jadeSoft text-jade border-jade/30',
+        categories: {
+          general: '整體小順、氣氛和諧，遇到問題可以靠人牽線或從中緩頰，適合找人商量合作。',
+          work: '很適合靠人脈內推、找熟人打聽消息，或在談薪與合作時好好商量，屬於穩健加分的小順格局。',
+          love: '相處融洽合拍，很有機會透過朋友介紹、聚會活動認識不錯的對象，有摩擦也能靠溝通緩頰。',
+          finance: '利於談合作、互惠共贏，雖非一步登天暴富，但能透過人脈與協商穩穩拿下不錯的條件。',
+          health: '狀態溫和向好，適合找專業教練、醫師或夥伴一起執行，有人陪伴督促效果更好。',
+          lost: '有機會找回，依歌訣「失物在坤方（西南）」，可往西南方向找，或請身邊的人幫忙一起留意。',
+          travel: '旅途輕鬆愉快，適合結伴同行，途中容易得到他人協助。'
+        }
+      },
+      {
+        index: 5,
+        remLabel: '整除（餘 0）',
+        name: '空亡',
+        element: '土',
+        direction: '中央',
+        beast: '勾陳',
+        beastScene: '被舊事拖住',
+        numbers: '1、5、7',
+        core: '落空、無消息、白忙、不確定',
+        tip: '宜靜守，不宜硬推',
+        luck: '凶／空',
+        luckLevel: -2,
+        badgeClass: 'bg-paperDark text-inkMuted border-[#C8BEA8]',
+        categories: {
+          general: '現階段沒什麼動靜、期待容易落空，或被過去的舊事與舊習慣拖住，宜靜守不宜硬推。',
+          work: '投遞易無下文、原本期待的承諾可能落空，或被原公司的沉沒成本與舊習慣拖住，先保留體力別硬扛。',
+          love: '容易沒消息、撲空，或還被過往感情陰影與舊步調牽絆，先把重心放回自己身上。',
+          finance: '這筆預期收益或合作容易落空、白忙一場，切忌在此時硬砸資源或衝動投資。',
+          health: '成效暫時看不出來或容易稍微回彈，別因一時沒變化就焦慮硬逼自己，先穩住作息。',
+          lost: '【占失物重點】空亡代表「東西還在家裡、沒有掉」！多半在屋內中央區域或被舊雜物蓋住，靜下心來翻找即可。',
+          travel: '行程容易取消、撲空或臨時生變，出發前務必再次確認對方時間與地點是否開放。'
+        }
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'general', label: '一般綜合' },
+      { id: 'work', label: '工作事業' },
+      { id: 'love', label: '感情人際' },
+      { id: 'finance', label: '財運合作' },
+      { id: 'health', label: '健康減肥' },
+      { id: 'lost', label: '失物方位' },
+      { id: 'travel', label: '交通出行' }
+    ];
+
+    const HOURS = [
+      { val: 1, label: '子時 (23:00–01:00) [1]' },
+      { val: 2, label: '丑時 (01:00–03:00) [2]' },
+      { val: 3, label: '寅時 (03:00–05:00) [3]' },
+      { val: 4, label: '卯時 (05:00–07:00) [4]' },
+      { val: 5, label: '辰時 (07:00–09:00) [5]' },
+      { val: 6, label: '巳時 (09:00–11:00) [6]' },
+      { val: 7, label: '午時 (11:00–13:00) [7]' },
+      { val: 8, label: '未時 (13:00–15:00) [8]' },
+      { val: 9, label: '申時 (15:00–17:00) [9]' },
+      { val: 10, label: '酉時 (17:00–19:00) [10]' },
+      { val: 11, label: '戌時 (19:00–21:00) [11]' },
+      { val: 12, label: '亥時 (21:00–23:00) [12]' }
+    ];
+
+    // 狀態管理
+    let selectedCategory = 'general';
+    let currentResult = null;
+    let pendingDeleteId = null;
+    const STORAGE_KEY = 'xiaoliuren_journal_v1';
+
+    // ==================== 2. 初始化頁面 ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCategoryButtons();
+      initTimeSelects();
+      renderGuideTable();
+      bindRadioStyles();
+      renderJournal();
+    });
+
+    function renderCategoryButtons() {
+      const container = document.getElementById('category-group');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" onclick="selectCategory('${cat.id}')"
+          class="cat-btn px-3.5 py-1.5 rounded-full text-sm font-medium border transition ${
+            cat.id === selectedCategory
+              ? 'bg-jade text-white border-jade shadow-xs'
+              : 'bg-white text-inkMuted border-[#D8CEBA] hover:border-jade hover:text-jade'
+          }" data-cat="${cat.id}">
+          ${cat.label}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      renderCategoryButtons();
+    }
+
+    function initTimeSelects() {
+      const mSel = document.getElementById('lunar-month');
+      const dSel = document.getElementById('lunar-day');
+      const hSel = document.getElementById('lunar-hour');
+
+      for (let m = 1; m <= 12; m++) {
+        mSel.innerHTML += `<option value="${m}">農曆 ${m} 月</option>`;
+      }
+      for (let d = 1; d <= 30; d++) {
+        dSel.innerHTML += `<option value="${d}">初／十／廿 ${d} 日</option>`;
+      }
+      HOURS.forEach(h => {
+        hSel.innerHTML += `<option value="${h.val}">${h.label}</option>`;
+      });
+
+      // 依目前系統時間自動推估大概時辰
+      const nowHour = new Date().getHours();
+      const shichenIndex = Math.floor(((nowHour + 1) % 24) / 2) + 1;
+      hSel.value = String(shichenIndex);
+    }
+
+    function bindRadioStyles() {
+      document.querySelectorAll('input[name="readingMode"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          document.querySelectorAll('.reading-option').forEach(el => {
+            const checked = el.querySelector('input').checked;
+            el.classList.toggle('border-jade', checked);
+            el.classList.toggle('bg-jadeSoft/60', checked);
+            el.classList.toggle('border-[#E2DAC7]', !checked);
+            el.classList.toggle('bg-paper/40', !checked);
+          });
+        });
+      });
+
+      document.querySelectorAll('input[name="calcMode"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          document.querySelectorAll('.calc-option').forEach(el => {
+            const checked = el.querySelector('input').checked;
+            el.classList.toggle('border-jade', checked);
+            el.classList.toggle('bg-jadeSoft/60', checked);
+            el.classList.toggle('border-[#E2DAC7]', !checked);
+            el.classList.toggle('bg-paper/40', !checked);
+          });
+          const mode = document.querySelector('input[name="calcMode"]:checked').value;
+          document.getElementById('number-input-panel').classList.toggle('hidden', mode === 'time');
+          document.getElementById('time-input-panel').classList.toggle('hidden', mode !== 'time');
+        });
+      });
+    }
+
+    function switchTab(tabName) {
+      ['divine', 'journal', 'guide'].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tabName);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        if (name === tabName) {
+          btn.classList.add('bg-jade', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-inkMuted');
+        } else {
+          btn.classList.remove('bg-jade', 'text-white', 'shadow-sm');
+          btn.classList.add('text-inkMuted');
+        }
+      });
+      if (tabName === 'journal') renderJournal();
+    }
+
+    // ==================== 3. 真隨機抽數與排盤計算 ====================
+    function getCryptoRandomInt(min, max) {
+      const range = max - min + 1;
+      const maxValid = Math.floor(4294967296 / range) * range;
+      const arr = new Uint32Array(1);
+      let val;
+      do {
+        window.crypto.getRandomValues(arr);
+        val = arr[0];
+      } while (val >= maxValid);
+      return min + (val % range);
+    }
+
+    function drawRandomAndCast() {
+      const n1 = getCryptoRandomInt(1, 60);
+      const n2 = getCryptoRandomInt(1, 60);
+      const n3 = getCryptoRandomInt(1, 60);
+      document.getElementById('num1').value = n1;
+      document.getElementById('num2').value = n2;
+      document.getElementById('num3').value = n3;
+      executeDivination([n1, n2, n3]);
+    }
+
+    function clearInputs() {
+      ['num1', 'num2', 'num3'].forEach(id => document.getElementById(id).value = '');
+    }
+
+    function castFromInputs() {
+      const n1 = parseInt(document.getElementById('num1').value, 10);
+      const n2 = parseInt(document.getElementById('num2').value, 10);
+      const n3 = parseInt(document.getElementById('num3').value, 10);
+      if (!n1 || !n2 || !n3 || n1 < 1 || n2 < 1 || n3 < 1) {
+        showToast('請先輸入三個大於 0 的數字，或直接按「隨機抽 3 個數字並起課」');
+        return;
+      }
+      executeDivination([n1, n2, n3]);
+    }
+
+    function castFromTime() {
+      const m = parseInt(document.getElementById('lunar-month').value, 10);
+      const d = parseInt(document.getElementById('lunar-day').value, 10);
+      const h = parseInt(document.getElementById('lunar-hour').value, 10);
+      executeDivination([m, d, h]);
+    }
+
+    // 計算三宮索引
+    function calculatePalaces(nums, calcMode) {
+      const [n1, n2, n3] = nums;
+      if (calcMode === 'independent') {
+        // 各自獨立除以 6 取餘數：餘1->0(大安), 餘2->1(留連), ..., 餘0->5(空亡)
+        const idx = n => (n - 1) % 6;
+        const p1 = PALACES[idx(n1)];
+        const p2 = PALACES[idx(n2)];
+        const p3 = PALACES[idx(n3)];
+        return [
+          { palace: p1, num: n1, calcNote: p1.remLabel },
+          { palace: p2, num: n2, calcNote: p2.remLabel },
+          { palace: p3, num: n3, calcNote: p3.remLabel }
+        ];
+      } else {
+        // 傳統累加起點算一法：第一數從大安(0)起算，第二數從第一宮起算，第三數從第二宮起算
+        const i1 = (0 + n1 - 1) % 6;
+        const i2 = (i1 + n2 - 1) % 6;
+        const i3 = (i2 + n3 - 1) % 6;
+        return [
+          { palace: PALACES[i1], num: n1, calcNote: `大安起數 ${n1}` },
+          { palace: PALACES[i2], num: n2, calcNote: `${PALACES[i1].name}起數 ${n2}` },
+          { palace: PALACES[i3], num: n3, calcNote: `${PALACES[i2].name}起數 ${n3}` }
+        ];
+      }
+    }
+
+    // ==================== 4. 純前端規則解卦引擎 ====================
+    function generateConclusion(items, readingMode, categoryId) {
+      const [a, b, c] = items.map(x => x.palace);
+      const catObj = CATEGORIES.find(x => x.id === categoryId);
+      let patternTag = '三宮合參';
+      let mainText = '';
+      let subNote = '';
+
+      // 1. 偵測重複加重
+      const hasDoubleLiu = (a.name === '留連' && b.name === '留連') || (b.name === '留連' && c.name === '留連');
+      const hasDoubleSu = (a.name === '速喜' && b.name === '速喜') || (b.name === '速喜' && c.name === '速喜');
+      const hasDoubleKong = (a.name === '空亡' && b.name === '空亡') || (b.name === '空亡' && c.name === '空亡');
+      const hasDoubleAn = (a.name === '大安' && b.name === '大安') || (b.name === '大安' && c.name === '大安');
+      const hasDoubleChi = (a.name === '赤口' && b.name === '赤口') || (b.name === '赤口' && c.name === '赤口');
+
+      // 2. 依讀法決定主軸與整體走勢
+      if (readingMode === 'timeline') {
+        const earlyBad = a.luckLevel < 0 && b.luckLevel < 0;
+        const earlyGood = a.luckLevel > 0 && b.luckLevel > 0;
+
+        if (a.name === b.name && b.name === c.name) {
+          patternTag = `三連${a.name}・極度加重`;
+          mainText = `三宮全落「${a.name}（${a.beast}）」，象意高度集中：${a.core}。務必把握核心原則「${a.tip}」。`;
+        } else if (earlyBad && c.luckLevel > 0) {
+          patternTag = '前凶後吉・止血回穩';
+          mainText = `整體屬於「先苦後甘、後期止血」的格局：前面已有損耗、無頭緒或摩擦（${a.name}→${b.name}），最後落「${c.name}（${c.beast}）」是煞車回穩或慢慢救回一點，別因前面受挫就放棄。`;
+        } else if (earlyGood && c.name === '空亡') {
+          patternTag = '前吉後空・落袋為安';
+          mainText = `只看最後空亡像功虧一簣，但三宮整體看其實「前面過程很有成效（${a.name}→${b.name}）」，只是最後稍微回彈或少賺一點，整體不算白忙，後期宜靜守別硬推。`;
+        } else if (hasDoubleLiu) {
+          patternTag = '連見留連・長期拖磨';
+          mainText = `盤中連見「留連（玄武）」，代表這件事會拖上好一陣子、短期內難有痛快結果，且暗藏沒講清楚的細節；最終落「${c.name}」，建議先沈住氣、別急著催，把模糊處釐清再說。`;
+        } else if (hasDoubleSu) {
+          patternTag = '連見速喜・快訊連發';
+          mainText = `盤中連見「速喜（朱雀）」，好消息與進展來得又快又密集，最終落「${c.name}（${c.beast}）」，務必趁熱打鐵、果斷推進！`;
+        } else if (hasDoubleChi) {
+          patternTag = '連見赤口・防衝突加劇';
+          mainText = `盤中連見「赤口（白虎）」，口舌摩擦與硬碰硬的張力偏高，最終落「${c.name}」，務必收斂鋒芒、話別說太滿，條款細節白紙黑字看清楚。`;
+        } else if (hasDoubleKong) {
+          patternTag = '連見空亡・前期落空重';
+          mainText = `連見「空亡（勾陳）」，前期投入容易落空或被舊事拖住，最後轉至「${c.name}（${c.beast}）」，整體宜靜守觀望，不宜硬砸資源。`;
+        } else if (hasDoubleAn) {
+          patternTag = '連見大安・穩健緩行';
+          mainText = `連見「大安（青龍）」，基礎相當安穩且有貴人照應，雖然步調偏緩，但最終落「${c.name}」，事緩則圓、穩穩做即可。`;
+        } else {
+          // 一般三段自然串接
+          const endTone = c.luckLevel > 0 ? '結果正向可期' : (c.name === '留連' ? '後期容易拖延觀望' : '後期須防阻力或落空');
+          patternTag = `${a.name} → ${b.name} → ${c.name}`;
+          mainText = `${endTone}：前期呈現「${a.name}（${a.core}）」，中段經歷「${b.name}（${b.beastScene}）」，最終落在「${c.name}（${c.beast}）」，行動重點在於「${c.tip}」。`;
+        }
+        subNote = `【${catObj.label}類象聚焦】最終落${c.name}：${c.categories[categoryId]}`;
+      } else if (readingMode === 'left') {
+        patternTag = `左宮定題・主軸「${a.name}」`;
+        mainText = `這件事的核心主題就是「${a.name}（${a.core}）」，由中宮「${b.name}（${b.beastScene}）」與右宮「${c.name}（${c.beastScene}）」共同修飾——整體提醒你「${a.tip}」，同時留意「${c.tip}」。`;
+        subNote = `【${catObj.label}主題翻譯】${a.categories[categoryId]}`;
+      } else {
+        patternTag = `中宮定題・核心「${b.name}」`;
+        mainText = `整件事最關鍵的卡點與核心在「${b.name}（${b.core}，${b.beast}主${b.beastScene}）」；起因來自左宮「${a.name}」，最後會往右宮「${c.name}（${c.core}）」的方向收尾。`;
+        subNote = `【${catObj.label}核心翻譯】${b.categories[categoryId]}`;
+      }
+
+      return { patternTag, mainText, subNote };
+    }
+
+    function executeDivination(nums) {
+      const question = document.getElementById('question-input').value.trim() || '（未填寫具體問題）';
+      const readingMode = document.querySelector('input[name="readingMode"]:checked').value;
+      const calcMode = document.querySelector('input[name="calcMode"]:checked').value;
+      const items = calculatePalaces(nums, calcMode);
+
+      const stageNames =
+        readingMode === 'timeline' ? ['前期（背景）', '中期（過程）', '最終（結果）'] :
+        readingMode === 'left' ? ['核心主題（左宮）', '修飾補充（中宮）', '修飾補充（右宮）'] :
+        ['怎麼來的（左宮）', '卡關核心（中宮）', '怎麼收尾（右宮）'];
+
+      const modeLabel =
+        calcMode === 'independent' ? '獨立餘數法' :
+        calcMode === 'traditional' ? '傳統累加起點算一' : '擇時模式（月日時）';
+
+      const readingLabel =
+        readingMode === 'timeline' ? '時間線' :
+        readingMode === 'left' ? '左宮定題' : '中宮定題';
+
+      const { patternTag, mainText, subNote } = generateConclusion(items, readingMode, selectedCategory);
+
+      // 儲存當前結果供寫入紀錄本
+      const palacesStr = items.map(x => x.palace.name).join('、');
+      const basisStr = items.map(x => `${x.palace.name}${x.palace.beast}(${x.palace.beastScene})`).join(' → ');
+      const oneLine = `${question} | ${modeLabel}（${nums.join('、')}） | ${palacesStr} | ${mainText} | ${basisStr}`;
+
+      currentResult = {
+        id: 'rec_' + Date.now(),
+        timestamp: new Date().toLocaleString('zh-TW', { hour12: false }),
+        question,
+        category: selectedCategory,
+        readingLabel,
+        modeLabel,
+        nums,
+        palaces: items.map(x => x.palace.name),
+        conclusion: mainText,
+        basis: basisStr,
+        oneLine,
+        userNote: '',
+        outcome: '',
+        status: 'pending' // pending | hit | miss
+      };
+
+      // 1. 顯示擇時警示（若為擇時模式且末宮落赤口或空亡）
+      const lastPalace = items[2].palace.name;
+      const showTimeWarn = calcMode === 'time' && (lastPalace === '赤口' || lastPalace === '空亡');
+      document.getElementById('time-warning-banner').classList.toggle('hidden', !showTimeWarn);
+
+      // 2. 填入一句話結論
+      document.getElementById('result-meta-badge').textContent = `${modeLabel}・${readingLabel}`;
+      document.getElementById('conclusion-text').textContent = mainText;
+      document.getElementById('conclusion-subnote').textContent = subNote;
+      document.getElementById('pattern-tag').textContent = patternTag;
+
+      // 3. 渲染三宮牌卡
+      const cardsEl = document.getElementById('three-cards-container');
+      cardsEl.innerHTML = items.map((item, idx) => {
+        const p = item.palace;
+        const isFocus =
+          (readingMode === 'timeline' && idx === 2) ||
+          (readingMode === 'left' && idx === 0) ||
+          (readingMode === 'middle' && idx === 1);
+        return `
+          <div class="rounded-2xl p-4 border flex flex-col justify-between transition ${
+            isFocus ? 'bg-jadeSoft/40 border-jade shadow-xs ring-1 ring-jade/20' : 'bg-paper/60 border-[#E2DAC7]'
+          }">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="font-semibold ${isFocus ? 'text-jade' : 'text-inkMuted'}">${['①', '②', '③'][idx]} ${stageNames[idx]}</span>
+              <span class="px-2 py-0.5 rounded-full border text-[11px] font-semibold ${p.badgeClass}">${p.luck}</span>
+            </div>
+            <div class="text-center py-2">
+              <div class="font-serif text-3xl font-black text-ink tracking-widest">${p.name}</div>
+              <div class="text-xs text-gold font-semibold mt-1">${p.beast}・${p.beastScene}</div>
+            </div>
+            <div class="pt-2.5 mt-2 border-t border-[#E5DEC9] flex items-center justify-between text-xs text-inkMuted">
+              <span>數：${item.num}</span>
+              <span>${item.calcNote}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 4. 渲染左手掌上六宮 SVG 並動態高亮
+      renderHandSVG(items.map(x => x.palace.index));
+
+      // 5. 渲染標準表格
+      const catLabel = CATEGORIES.find(x => x.id === selectedCategory).label;
+      document.getElementById('table-category-label').textContent = `類象模式：${catLabel}`;
+      const tbody = document.getElementById('detail-table-body');
+      tbody.innerHTML = items.map((item, idx) => {
+        const p = item.palace;
+        const showElementInfo = selectedCategory === 'lost' || selectedCategory === 'health';
+        return `
+          <tr class="hover:bg-paper/60 transition">
+            <td class="py-3.5 px-3 font-semibold text-jade align-top">${stageNames[idx]}</td>
+            <td class="py-3.5 px-2 text-center font-serif font-bold text-base align-top">${item.num}</td>
+            <td class="py-3.5 px-2 text-center text-xs text-inkMuted align-top">${item.calcNote}</td>
+            <td class="py-3.5 px-3 align-top">
+              <div class="font-serif font-bold text-base text-ink">${p.name}</div>
+              <div class="text-xs text-gold font-medium">${p.beast}（${p.beastScene}）</div>
+            </td>
+            <td class="py-3.5 px-3 space-y-1.5 leading-relaxed align-top">
+              <div><strong class="text-ink">${p.core}。</strong> ${p.categories[selectedCategory]}</div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-inkMuted pt-0.5">
+                <span class="text-jade font-medium">💡 實戰提醒：${p.tip}</span>
+                <span>⏱ 謀事數字：${p.numbers}（依常識判天／週／月）</span>
+                ${showElementInfo ? `<span class="text-cinnabar font-medium">🧭 五行方位：${p.element}・${p.direction}</span>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // 6. 填入一行覆盤紀錄
+      document.getElementById('one-line-record').textContent = oneLine;
+      document.getElementById('user-note-input').value = '';
+
+      // 顯示結果區並平滑捲動
+      const resultSec = document.getElementById('result-section');
+      resultSec.classList.remove('hidden');
+      resultSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ==================== 5. 左手掌上六宮 SVG 繪製 ====================
+    function renderHandSVG(activeIndices) {
+      // 計算每個宮位被抽中的順序標記 (① ② ③)
+      const badgeMap = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [] };
+      const circles = ['①', '②', '③'];
+      activeIndices.forEach((pIdx, step) => {
+        badgeMap[pIdx].push(circles[step]);
+      });
+
+      // 六宮在左手上的座標：1大安(食指根)、2留連(食指尖)、3速喜(中指尖)、4赤口(無名指尖)、5小吉(無名指根)、6空亡(中指根)
+      const nodes = [
+        { idx: 0, name: '大安', x: 74, y: 145 },
+        { idx: 1, name: '留連', x: 74, y: 74 },
+        { idx: 2, name: '速喜', x: 115, y: 54 },
+        { idx: 3, name: '赤口', x: 156, y: 74 },
+        { idx: 4, name: '小吉', x: 156, y: 145 },
+        { idx: 5, name: '空亡', x: 115, y: 145 }
+      ];
+
+      const nodesSVG = nodes.map(n => {
+        const hits = badgeMap[n.idx];
+        const isActive = hits.length > 0;
+        const fill = isActive ? '#1F5A54' : '#FFFDF9';
+        const stroke = isActive ? '#B84A39' : '#B68D40';
+        const textFill = isActive ? '#FFFFFF' : '#2C2A29';
+        return `
+          <g>
+            <circle cx="${n.x}" cy="${n.y}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? 2.5 : 1.5}" />
+            <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${textFill}" font-family="Noto Serif TC, serif">${n.name}</text>
+            ${isActive ? `
+              <rect x="${n.x - 16}" y="${n.y - 31}" width="32" height="15" rx="7" fill="#B84A39" />
+              <text x="${n.x}" y="${n.y - 20}" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">${hits.join('')}</text>
+            ` : ''}
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('hand-svg-container').innerHTML = `
+        <svg viewBox="0 0 230 230" class="w-full h-auto" aria-label="左手掌上六宮圖">
+          <!-- 左手掌輪廓 -->
+          <path d="M52 165 L30 130 C25 122 35 113 43 120 L58 136 L58 68 C58 55 90 55 90 68 L90 115 L98 115 L98 48 C98 35 132 35 132 48 L132 115 L140 115 L140 68 C140 55 172 55 172 68 L172 122 L179 122 L179 94 C179 83 203 83 203 94 L203 162 C203 195 176 215 126 215 C82 215 58 196 52 165 Z"
+            fill="#F3ECE0" stroke="#C5B9A0" stroke-width="2" stroke-linejoin="round" />
+          <!-- 順時針循環虛線 -->
+          <path d="M74 127 L74 92 M91 65 L98 60 M132 60 L139 65 M156 92 L156 127 M138 145 L133 145 M97 145 L92 145"
+            stroke="#B68D40" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.6" />
+          ${nodesSVG}
+          <text x="126" y="196" text-anchor="middle" font-size="11" fill="#635F5B" font-family="Noto Serif TC, serif">左手掌</text>
+        </svg>
+      `;
+    }
+
+    // ==================== 6. 覆盤紀錄本（localStorage） ====================
+    function loadJournal() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveJournal(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      updateJournalBadge(list.length);
+    }
+
+    function updateJournalBadge(count) {
+      document.getElementById('journal-count-badge').textContent = count;
+    }
+
+    function saveCurrentToJournal() {
+      if (!currentResult) return;
+      const list = loadJournal();
+      // 避免同一卦重複存入
+      if (list.some(r => r.id === currentResult.id)) {
+        showToast('這筆占卜已經存入覆盤紀錄本囉！');
+        return;
+      }
+      const note = document.getElementById('user-note-input').value.trim();
+      const recordToSave = { ...currentResult, userNote: note };
+      list.unshift(recordToSave);
+      saveJournal(list);
+      showToast('已存入覆盤紀錄本！');
+    }
+
+    function renderJournal() {
+      const list = loadJournal();
+      updateJournalBadge(list.length);
+
+      // 統計數據
+      const total = list.length;
+      const hits = list.filter(r => r.status === 'hit').length;
+      const misses = list.filter(r => r.status === 'miss').length;
+      const verified = hits + misses;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-verified').textContent = verified;
+      document.getElementById('stat-accuracy').textContent = verified > 0 ? Math.round((hits / verified) * 100) + '%' : '—';
+
+      const container = document.getElementById('journal-list');
+      if (total === 0) {
+        container.innerHTML = `
+          <div class="book-card rounded-2xl p-10 text-center space-y-2">
+            <div class="text-3xl">📜</div>
+            <div class="font-serif font-bold text-ink">目前還沒有覆盤紀錄</div>
+            <p class="text-sm text-inkMuted">在「線上起課」完成占卜後，點擊「存入覆盤紀錄本」即可在此追蹤命中率。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(rec => `
+        <div class="book-card rounded-2xl p-5 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-serif font-bold text-base text-jade">${escapeHtml(rec.question)}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-paperDark text-inkMuted">${rec.palaces.join(' → ')}</span>
+              </div>
+              <div class="text-xs text-inkMuted mt-1">${rec.timestamp} ・ ${rec.modeLabel}（${rec.nums.join('、')}）・${rec.readingLabel}</div>
+            </div>
+
+            <!-- 驗證狀態切換 -->
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="updateRecordStatus('${rec.id}', 'pending')"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${rec.status === 'pending' ? 'bg-ink text-white border-ink' : 'bg-white text-inkMuted border-[#D8CEBA]'}">
+                待驗證
+              </button>
+              <button type="button" onclick="updateRecordStatus('${rec.id}', 'hit')"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${rec.status === 'hit' ? 'bg-jade text-white border-jade' : 'bg-white text-inkMuted border-[#D8CEBA]'}">
+                中
+              </button>
+              <button type="button" onclick="updateRecordStatus('${rec.id}', 'miss')"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium border transition ${rec.status === 'miss' ? 'bg-cinnabar text-white border-cinnabar' : 'bg-white text-inkMuted border-[#D8CEBA]'}">
+                沒中
+              </button>
+              <button type="button" onclick="openConfirmModal('${rec.id}')" title="刪除此筆"
+                class="ml-1 px-2 py-1 rounded-lg text-xs text-inkMuted hover:text-cinnabar hover:bg-cinnabarSoft transition">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div class="text-sm text-ink bg-paper/70 p-3 rounded-xl border border-[#ECE5D5]">
+            <div><strong class="text-jade">當下斷語：</strong>${escapeHtml(rec.conclusion)}</div>
+            ${rec.userNote ? `<div class="mt-1 text-inkMuted"><strong>個人補充：</strong>${escapeHtml(rec.userNote)}</div>` : ''}
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="text-xs font-medium text-inkMuted shrink-0">後來結果：</label>
+            <input type="text" value="${escapeHtml(rec.outcome || '')}" placeholder="事後填寫實際發生的結果，自動保存..."
+              onchange="updateRecordOutcome('${rec.id}', this.value)"
+              class="flex-1 px-3 py-1.5 rounded-lg bg-white border border-[#D8CEBA] focus:border-jade outline-none text-sm" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateRecordStatus(id, status) {
+      const list = loadJournal();
+      const target = list.find(r => r.id === id);
+      if (target) {
+        target.status = status;
+        saveJournal(list);
+        renderJournal();
+      }
+    }
+
+    function updateRecordOutcome(id, outcome) {
+      const list = loadJournal();
+      const target = list.find(r => r.id === id);
+      if (target) {
+        target.outcome = outcome.trim();
+        saveJournal(list);
+        showToast('已自動保存後來結果');
+      }
+    }
+
+    function openConfirmModal(id) {
+      pendingDeleteId = id;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('confirm-delete-btn').onclick = () => {
+        const list = loadJournal().filter(r => r.id !== pendingDeleteId);
+        saveJournal(list);
+        closeConfirmModal();
+        renderJournal();
+        showToast('已刪除該筆紀錄');
+      };
+    }
+
+    function closeConfirmModal() {
+      pendingDeleteId = null;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== 7. 複製與匯出工具 ====================
+    function copyTextFallback(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿！');
+      } catch {
+        showToast('複製失敗，請手動選取文字複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyOneLine() {
+      const text = document.getElementById('one-line-record').textContent;
+      if (text) copyTextFallback(text);
+    }
+
+    function copyAllJournalLines() {
+      const list = loadJournal();
+      if (list.length === 0) {
+        showToast('紀錄本目前是空的');
+        return;
+      }
+      const statusText = { pending: '待驗證', hit: '中', miss: '沒中' };
+      const lines = list.map(r => `${r.oneLine} | ${r.outcome || '（未填）'} | ${statusText[r.status]}`).join('\n');
+      copyTextFallback(lines);
+    }
+
+    function exportJournal(type) {
+      const list = loadJournal();
+      if (list.length === 0) {
+        showToast('目前沒有紀錄可匯出');
+        return;
+      }
+      const statusText = { pending: '待驗證', hit: '中', miss: '沒中' };
+      let content = '';
+      let mime = 'text/plain;charset=utf-8';
+      let ext = 'txt';
+
+      if (type === 'txt') {
+        content = list.map(r => `[${r.timestamp}] ${r.oneLine} | 後來結果：${r.outcome || '未填'} | ${statusText[r.status]}`).join('\n');
+      } else {
+        mime = 'text/csv;charset=utf-8';
+        ext = 'csv';
+        const header = '時間,問題,起課方式,數字,三宮,當下斷語,個人補充,後來結果,驗證狀態';
+        const rows = list.map(r => [
+          r.timestamp, r.question, r.modeLabel, r.nums.join(' '), r.palaces.join('、'),
+          r.conclusion, r.userNote || '', r.outcome || '', statusText[r.status]
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+        content = '\uFEFF' + [header, ...rows].join('\n');
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `小六壬覆盤紀錄_${new Date().toISOString().slice(0, 10)}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已匯出 ${ext.toUpperCase()} 檔案！`);
+    }
+
+    // ==================== 8. 查表渲染與輔助工具 ====================
+    function renderGuideTable() {
+      const tbody = document.getElementById('guide-table-body');
+      tbody.innerHTML = PALACES.map(p => `
+        <tr class="hover:bg-paper/60">
+          <td class="py-2.5 px-3 text-xs text-inkMuted font-medium">${p.remLabel}</td>
+          <td class="py-2.5 px-3 font-serif font-bold text-jade">${p.name}</td>
+          <td class="py-2.5 px-2"><span class="text-xs px-2 py-0.5 rounded-full border ${p.badgeClass}">${p.luck}</span></td>
+          <td class="py-2.5 px-2 text-xs">${p.element}・${p.direction}</td>
+          <td class="py-2.5 px-2 text-xs"><strong class="text-gold">${p.beast}</strong>（${p.beastScene}）</td>
+          <td class="py-2.5 px-2 text-xs font-mono">${p.numbers}</td>
+          <td class="py-2.5 px-3 text-xs">${p.core}</td>
+          <td class="py-2.5 px-3 text-xs font-medium text-ink">${p.tip}</td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('opacity-0', 'pointer-events-none');
+        el.classList.remove('opacity-100');
+      }, 2400);
+    }
+  </script>
+</body>
+</html>
